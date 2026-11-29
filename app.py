@@ -286,6 +286,47 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+# ============ UI REFRESH OVERRIDES ============
+# Presentation-only layer: keeps the existing analysis pipeline and controls intact.
+st.markdown("""
+<style>
+:root{--bg:#080d18;--surface:#101827;--surface2:#151f31;--border:rgba(148,163,184,.16);--muted:#94a3b8;--text:#e8eef8;--blue:#60a5fa}
+.stApp{background:radial-gradient(ellipse at 12% 0%,rgba(37,99,235,.13),transparent 34%),radial-gradient(ellipse at 88% 8%,rgba(16,185,129,.07),transparent 28%),var(--bg);color:var(--text)}
+[data-testid="stHeader"]{background:rgba(8,13,24,.82)}
+.block-container{max-width:1440px;padding:2rem 2.4rem 3rem}
+section[data-testid="stSidebar"]{background:#0b1220;border-right:1px solid var(--border)}
+section[data-testid="stSidebar"]>div{padding-top:1.5rem}
+.main-title{font-size:clamp(2rem,4vw,3.15rem)!important;line-height:1.12;letter-spacing:-.055em!important;font-weight:850!important;margin:1.2rem 0 .45rem!important;filter:none!important;animation:none!important}
+.subtitle{color:#9aabc2!important;font-size:.98rem!important;letter-spacing:.01em!important;margin-bottom:1.4rem!important}
+.section-header{font-size:1.25rem!important;font-weight:750!important;letter-spacing:-.02em;border-bottom:1px solid var(--border)!important;padding:0 0 .75rem!important;margin:2rem 0 1rem!important;background:none!important;-webkit-text-fill-color:var(--text)!important}
+.input-section,.metric-box,.news-item,.info-box{background:linear-gradient(145deg,rgba(21,31,49,.96),rgba(13,22,37,.96))!important;border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 10px 28px rgba(0,0,0,.16)!important;backdrop-filter:none!important}
+.input-section{padding:1.5rem!important;margin:1.25rem 0!important}
+.metric-box{padding:1.15rem 1.25rem!important;border-top:2px solid rgba(96,165,250,.7)!important}
+.metric-box:hover,.input-section:hover,.news-item:hover{transform:translateY(-2px);border-color:rgba(96,165,250,.38)!important;box-shadow:0 14px 34px rgba(0,0,0,.22)!important}
+.news-item{padding:1.1rem 1.2rem!important;margin:.8rem 0!important}
+.news-item:hover{transform:translateY(-1px)}
+.news-item b{color:#e8eef8!important;line-height:1.55!important}
+.news-meta{color:var(--muted)!important}
+.info-box{padding:1rem 1.15rem!important;border-left:3px solid var(--blue)!important}
+.stButton>button,.stDownloadButton>button{border:1px solid rgba(96,165,250,.35)!important;border-radius:10px!important;min-height:2.65rem;font-weight:650!important;transition:all .18s ease}
+.stButton>button[kind="primary"]{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;color:white!important;border:0!important}
+.stButton>button:hover,.stDownloadButton>button:hover{border-color:var(--blue)!important;transform:translateY(-1px)}
+div[data-baseweb="input"]>div,div[data-baseweb="select"]>div,.stTextInput input,.stNumberInput input{background:#0d1728!important;border-color:rgba(148,163,184,.22)!important;border-radius:10px!important;color:var(--text)!important}
+.stTabs [data-baseweb="tab-list"]{gap:.35rem;border-bottom:1px solid var(--border)}
+.stTabs [data-baseweb="tab"]{height:2.8rem;padding:0 1rem;color:#9aabc2;border-radius:9px 9px 0 0}
+.stTabs [aria-selected="true"]{color:#bfdbfe!important;background:rgba(37,99,235,.13)!important}
+div[data-testid="stDataFrame"],div[data-testid="stTable"]{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+div[data-testid="stExpander"]{border:1px solid var(--border)!important;border-radius:12px!important;background:rgba(16,24,39,.7)}
+[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(21,31,49,.95),rgba(13,22,37,.95));border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem}
+[data-testid="stMetricLabel"]{color:#9aabc2!important}
+[data-testid="stMetricValue"]{color:#f1f5f9!important;font-weight:750}
+hr{border-color:var(--border)!important;opacity:.8}
+.disclaimer{background:rgba(16,24,39,.7)!important;border:1px solid var(--border)!important;border-radius:14px!important;color:#8493a9!important}
+@media(max-width:900px){.block-container{padding:1.2rem 1rem 2rem}.input-section{padding:1rem!important}.main-title{font-size:2rem!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+""",unsafe_allow_html=True)
+
 # ============ PAGE TITLE ============
 # UPDATE: Separated emoji from gradient text to prevent purple tinting
 # UPDATE: Emoji displays in natural bright color
